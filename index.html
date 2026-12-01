@@ -3,29 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    
     <title>Closet AI</title>
 
     <link
         rel="stylesheet"
         href="style.css"
-    >
-
+        >
 </head>
-
 <body>
 
-    <!-- SIDEBAR -->
-
+    <!-- Sidebar -->
     <aside class="sidebar">
-
         <div class="logo" id="logo">
             <span>✦</span>
             The Wardrobe
-
             <p class="small-title">
-                    YOUR DIGITAL WARDROBE
-                </p>
+                YOUR DIGITAL WARDROBE
+            </p>
         </div>
 
         <nav>
@@ -33,93 +28,66 @@
                 class="nav-item active"
                 id="wardrobeNav"
                 type="button">
-
                 <span>⌂</span>
                 Wardrobe
-
             </button>
 
             <button
                 class="nav-item"
                 id="outfitsNav"
                 type="button">
-
                 <span>✧</span>
                 Outfits
-
             </button>
 
             <button
                 class="nav-item"
                 id="favoritesNav"
                 type="button">
-
                 <span>♡</span>
                 Favorites
-
             </button>
-
         </nav>
-
+        
         <div class="sidebar-bottom">
-
             <button
                 class="nav-item"
                 id="settingsNav"
                 type="button">
-
                 <span>⚙</span>
                 Settings
-
             </button>
         </div>
     </aside>
 
-    <!-- MAIN-->
-
+    <!-- Main-->
     <main class="main">
-        <!--TOPBAR -->
-
+        <!--Topbar -->
         <header class="topbar">
-
             <div>
                 <h1>
                     Welcome back! 💖
                 </h1>
-
             </div>
-
 
             <button
                 class="profile"
                 id="profileButton"
-                type="button"
-            >
-
+                type="button">
                 AJ
-
             </button>
-
         </header>
-
+        
         <!-- WARDROBE -->
-
         <section id="wardrobePage">
-
             <section class="hero">
-
                 <div>
-
                     <p class="hero-label">
                         YOUR PERSONAL STYLIST
                     </p>
-
-
                     <h2>
                         What are you wearing today?
                     </h2>
-
-
                     <p class="hero-text">
                         Build your own outfit from the
                         clothes you already own.
@@ -129,50 +97,34 @@
                         class="style-button"
                         id="styleOutfitButton"
                         type="button">
-
                         Create an outfit!
-
                     </button>
-
                 </div>
-
-
                 <div class="hero-decoration">
                     ✦
                 </div>
-
             </section>
 
             <section class="wardrobe-header">
-
                 <div>
-
                     <h2>
                         My wardrobe
                     </h2>
-
                     <p id="itemCount">
                         0 items in your closet
                     </p>
-
                 </div>
-
 
                 <button
                     class="add-button"
                     id="addItemButton"
                     type="button">
-
                     Add item
-
                 </button>
-
             </section>
 
             <!-- WARDROBE CATEGORY FILTERS -->
-
             <div class="filters">
-
                 <button
                     class="filter active"
                     data-category="all"
@@ -187,14 +139,12 @@
                     Tops
                 </button>
 
-
                 <button
                     class="filter"
                     data-category="bottom"
                     type="button">
                     Bottoms
                 </button>
-
 
                 <button
                     class="filter"
@@ -210,75 +160,56 @@
                     Shoes
                 </button>
 
-
                 <button
                     class="filter"
                     data-category="accessory"
                     type="button">
                     Accessories
                 </button>
-
             </div>
 
             <section
                 class="clothing-grid"
                 id="clothingGrid">
             </section>
-
-
         </section>
 
         <!-- DYNAMIC PAGE-->
-
         <section
             id="dynamicPage"
             class="dynamic-page hidden">
         </section>
-
     </main>
-
-
-
+    
     <!-- ADD ITEM MODAL-->
 
     <div
         class="modal"
         id="addItemModal">
-
         <div class="modal-content">
-
             <button
                 class="close-modal"
                 id="closeModal"
                 type="button">
                 ×
-
             </button>
-
             <h2>
                 Add clothing
             </h2>
-
-
             <p class="modal-subtitle">
-
                 Add something to your
                 digital wardrobe.
-
             </p>
 
             <!-- PHOTO -->
-
             <label
                 class="upload-box"
                 for="clothingImage">
-
                 <div id="uploadPlaceholder">
-
                     <span>
                         📷
                     </span>
-
+                    
                     <strong>
                         Upload a photo
                     </strong>
@@ -287,9 +218,7 @@
                         Choose from your photos
                         or take a picture
                     </small>
-
                 </div>
-
 
                 <img
                     id="imagePreview"
@@ -300,17 +229,13 @@
                     type="file"
                     id="clothingImage"
                     accept="image/*" >
-
             </label>
 
             <!-- CATEGORY -->
-
             <label class="input-label">
-
                 Category
 
                 <select id="clothingCategory">
-
                     <option value="">
                         Choose a category
                     </option>
@@ -334,19 +259,13 @@
                     <option value="accessory">
                         Accessories
                     </option>
-
                 </select>
-
             </label>
 
             <!-- COLOUR -->
-
             <label class="input-label">
-
                 Colour
-
                 <select id="clothingColor">
-
                     <option value="">
                         Choose colour
                     </option>
@@ -410,22 +329,18 @@
                     <option value="multicolour">
                         Multicolour
                     </option>
-
                 </select>
-
             </label>
 
             <!-- FABRIC -->
-
             <label class="input-label">
                 Fabric
-
                 <select id="clothingFabric">
-
+                    
                     <option value="">
                         No fabric selected
                     </option>
-
+                    
                     <option value="denim">
                         Denim
                     </option>
@@ -453,26 +368,20 @@
                     <option value="other">
                         Other
                     </option>
-
                 </select>
-
             </label>
 
             <!-- STYLE / TYPE -->
-
             <div class="input-label">
-
                 Clothing type
-
                 <p class="field-help">
                     Choose as many as apply.
                 </p>
 
-
                 <div
                     class="tag-picker"
                     id="typePicker">
-
+                    
                     <button
                         type="button"
                         class="type-option"
@@ -487,14 +396,12 @@
                         Fine
                     </button>
 
-
                     <button
                         type="button"
                         class="type-option"
                         data-type="summer">
                         Summer
                     </button>
-
 
                     <button
                         type="button"
@@ -503,14 +410,12 @@
                         Winter
                     </button>
 
-
                     <button
                         type="button"
                         class="type-option"
                         data-type="beach" >
                         Beach
                     </button>
-
 
                     <button
                         type="button"
@@ -519,14 +424,12 @@
                         Going out
                     </button>
 
-
                     <button
                         type="button"
                         class="type-option"
                         data-type="work">
                         Work
                     </button>
-
 
                     <button
                         type="button"
@@ -535,7 +438,6 @@
                         Cozy
                     </button>
 
-
                     <button
                         type="button"
                         class="type-option"
@@ -543,14 +445,12 @@
                         Sport
                     </button>
 
-
                     <button
                         type="button"
                         class="type-option"
                         data-type="statement">
                         Statement
                     </button>
-
                 </div>
             </div>
 
@@ -559,14 +459,12 @@
                 class="save-item"
                 id="saveItem"
                 type="button">
-
                 Add to wardrobe
             </button>
         </div>
     </div>
 
     <!-- JAVASCRIPT -->
-
     <script type="module" src="script.js"></script>
 </body>
 </html>
