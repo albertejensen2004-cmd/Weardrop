@@ -1,31 +1,20 @@
-/* =========================================================
-   CLOSET AI
-   Supabase wardrobe + outfit builder
-   ========================================================= */
+/* CLOSET AI /Supabase wardrobe + outfit builder */
 
 import { createClient } from
     "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-
-/* =========================================================
-   SUPABASE CONFIG
-   ========================================================= */
+/* SUPABASE CONFIG */
 
 const SUPABASE_URL =
-    "https://jppmfociofyhpxzcfcmz.supabase.co";
-
+   "https://jppmfociofyhpxzcfcmz.supabase.co";
 const SUPABASE_KEY =
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpwcG1mb2Npb2Z5aHB4emNmY216Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgwMTYxNTEsImV4cCI6MjEwMzU5MjE1MX0.zqJQo2MC4P0XNG1mMNFJ2_5_jEeHTsz7cOiTQD2MYw4";
-
 const STORAGE_BUCKET =
     "clothing";
-
 const CLOTHING_TABLE =
     "clothing_items";
-
 const OUTFITS_TABLE =
     "outfits";
-
 
 const supabase =
     createClient(
@@ -33,43 +22,27 @@ const supabase =
         SUPABASE_KEY
     );
 
-
-/* =========================================================
-   GLOBAL STATE
-   ========================================================= */
+/*  GLOBAL STATE */
 
 let wardrobe = [];
-
 let outfits = [];
-
 let currentPage = "wardrobe";
-
 let currentWardrobeFilter = "all";
-
 let selectedTypes = [];
-
 let selectedImageFile = null;
-
 let selectedOutfitItems = [];
-
 let builderFilters = {
     category: "all",
     fabric: "all",
     color: "all"
 };
 
-
-/* =========================================================
-   HELPERS
-   ========================================================= */
-
+/* HELPERS*/
 function $(id) {
     return document.getElementById(id);
 }
 
-
 function escapeHTML(value) {
-
     return String(value ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -78,32 +51,22 @@ function escapeHTML(value) {
         .replace(/'/g, "&#039;");
 }
 
-
 function categoryLabel(category) {
-
     const labels = {
-
         top:
             "Tops",
-
         bottom:
             "Bottoms",
-
         dress:
             "Dresses",
-
         sweater:
             "Sweaters",
-
         cardigan:
             "Cardigans / Overtop",
-
         skirt:
             "Skirts",
-
         shoes:
             "Shoes",
-
         accessory:
             "Accessories"
     };
@@ -113,11 +76,8 @@ function categoryLabel(category) {
         "Other";
 }
 
-
 function categoryEmoji(category) {
-
     const emojis = {
-
         top: "👚",
         bottom: "👖",
         dress: "👗",
@@ -127,17 +87,13 @@ function categoryEmoji(category) {
         shoes: "👠",
         accessory: "👜"
     };
-
     return emojis[category] || "👕";
 }
 
-
 function formatLabel(value) {
-
     if (!value) {
         return "";
     }
-
     return String(value)
         .replace(/-/g, " ")
         .replace(/\b\w/g, letter =>
@@ -145,59 +101,38 @@ function formatLabel(value) {
         );
 }
 
-
-/* =========================================================
-   NORMALISE CLOTHING FROM SUPABASE
-   ========================================================= */
-
+/* NORMALISE CLOTHING FROM SUPABASE*/
 function normaliseClothing(item) {
-
     return {
-
         id:
             item.id,
-
         category:
             item.category || "",
-
         color:
             item.color || "",
-
         fabric:
             item.fabric || "",
-
         types:
             Array.isArray(item.types)
                 ? item.types
                 : [],
-
         image:
             item.image_url || "",
-
         image_url:
             item.image_url || "",
-
         favorite:
             Boolean(item.favorite),
-
         wear_count:
             Number(item.wear_count || 0),
-
         last_worn:
             item.last_worn || null,
-
         created_at:
             item.created_at || null
     };
 }
 
-
-/* =========================================================
-   LOAD WARDROBE FROM SUPABASE
-   ========================================================= */
-
+/* LOAD WARDROBE FROM SUPABASE*/
 async function loadWardrobe() {
-
     const {
         data,
         error
@@ -212,7 +147,6 @@ async function loadWardrobe() {
         );
 
     if (error) {
-
         console.error(
             "Could not load wardrobe:",
             error
@@ -222,7 +156,6 @@ async function loadWardrobe() {
             "Could not load your wardrobe: " +
             error.message
         );
-
         return;
     }
 
@@ -231,17 +164,11 @@ async function loadWardrobe() {
             .map(normaliseClothing);
 
     renderWardrobe();
-
     updateItemCount();
 }
 
-
-/* =========================================================
-   LOAD OUTFITS FROM SUPABASE
-   ========================================================= */
-
+/*  LOAD OUTFITS FROM SUPABASE*/
 async function loadOutfits() {
-
     const {
         data,
         error
@@ -256,14 +183,11 @@ async function loadOutfits() {
         );
 
     if (error) {
-
         console.error(
             "Could not load outfits:",
             error
         );
-
         outfits = [];
-
         return;
     }
 
@@ -271,16 +195,10 @@ async function loadOutfits() {
         data || [];
 }
 
-
-/* =========================================================
-   ERROR MESSAGE
-   ========================================================= */
-
+/* ERROR MESSAGE*/
 function showError(message) {
-
     console.error(message);
-
-    const existing =
+   const existing =
         document.querySelector(
             ".app-error-message"
         );
@@ -288,16 +206,12 @@ function showError(message) {
     if (existing) {
         existing.remove();
     }
-
     const errorBox =
         document.createElement("div");
-
     errorBox.className =
         "app-error-message";
-
     errorBox.textContent =
         message;
-
     Object.assign(
         errorBox.style,
         {
@@ -314,52 +228,39 @@ function showError(message) {
             fontSize: "14px"
         }
     );
-
     document.body.appendChild(
         errorBox
     );
 
     setTimeout(() => {
-
         errorBox.remove();
-
     }, 7000);
 }
 
-
-/* =========================================================
-   NAVIGATION
-   ========================================================= */
-
+/*  NAVIGATION */
 function hidePages() {
-
     const wardrobePage =
         $("wardrobePage");
-
     const dynamicPage =
         $("dynamicPage");
-
+   
     if (wardrobePage) {
-
         wardrobePage.classList.add(
             "hidden"
         );
     }
 
     if (dynamicPage) {
-
         dynamicPage.classList.add(
             "hidden"
         );
     }
 }
 
-
 function showWardrobe() {
-
     currentPage =
         "wardrobe";
-
+   
     hidePages();
 
     $("wardrobePage")
@@ -369,27 +270,20 @@ function showWardrobe() {
     activateNav(
         $("wardrobeNav")
     );
-
     renderWardrobe();
 }
 
-
 function showDynamicPage() {
-
     hidePages();
-
     $("dynamicPage")
         ?.classList
         .remove("hidden");
 }
 
-
 function activateNav(button) {
-
     document
         .querySelectorAll(".nav-item")
         .forEach(item => {
-
             item.classList.remove(
                 "active"
             );
@@ -400,13 +294,8 @@ function activateNav(button) {
         .add("active");
 }
 
-
-/* =========================================================
-   WARDROBE
-   ========================================================= */
-
+/* WARDROBE*/
 function updateItemCount() {
-
     const count =
         $("itemCount");
 
@@ -422,26 +311,21 @@ function updateItemCount() {
         } in your closet`;
 }
 
-
 function renderWardrobe() {
-
     const grid =
         $("clothingGrid");
-
     if (!grid) {
         return;
     }
-
+   
     const filtered =
         wardrobe.filter(item => {
-
             if (
                 currentWardrobeFilter ===
                 "all"
             ) {
                 return true;
             }
-
             return (
                 item.category ===
                 currentWardrobeFilter
@@ -449,50 +333,36 @@ function renderWardrobe() {
         });
 
     grid.innerHTML = "";
-
+   
     if (!filtered.length) {
-
         grid.innerHTML = `
             <div class="empty-state">
-
                 <div
                     style="font-size:42px;"
-                >
-                    👗
+                >👗
                 </div>
-
                 <h3>
                     No clothing found
                 </h3>
-
                 <p>
                     Add something to your wardrobe.
                 </p>
-
             </div>
         `;
-
         return;
     }
-
+   
     filtered.forEach(item => {
-
         grid.appendChild(
             createClothingCard(item)
         );
-
     });
-
     updateItemCount();
 }
 
-
-/* =========================================================
-   CLOTHING CARD
-   ========================================================= */
+/* CLOTHING CARD */
 
 function createClothingCard(item) {
-
     const card =
         document.createElement(
             "article"
@@ -500,7 +370,6 @@ function createClothingCard(item) {
 
     card.className =
         "clothing-card";
-
     const imageHTML =
         item.image
             ? `
@@ -536,14 +405,11 @@ function createClothingCard(item) {
             .join("");
 
     card.innerHTML = `
-
         <div
             class="clothing-image"
             data-id="${escapeHTML(item.id)}"
         >
-
             ${imageHTML}
-
             <button
                 class="heart ${
                     item.favorite
@@ -559,13 +425,10 @@ function createClothingCard(item) {
                         : "♡"
                 }
             </button>
-
         </div>
 
         <div class="clothing-info">
-
             <div>
-
                 <h3>
                     ${escapeHTML(
                         categoryLabel(
@@ -573,7 +436,6 @@ function createClothingCard(item) {
                         )
                     )}
                 </h3>
-
                 <p>
                     ${escapeHTML(
                         formatLabel(
@@ -591,7 +453,6 @@ function createClothingCard(item) {
                             : ""
                     }
                 </p>
-
                 ${
                     types
                         ? `
@@ -601,51 +462,37 @@ function createClothingCard(item) {
                         `
                         : ""
                 }
-
             </div>
-
         </div>
     `;
-
 
     card
         .querySelector(".heart")
         ?.addEventListener(
             "click",
             event => {
-
                 event.stopPropagation();
-
                 toggleFavorite(
                     item
                 );
             }
         );
 
-
     card
         .querySelector(".clothing-image")
         ?.addEventListener(
             "click",
             () => {
-
                 openPhoto(
                     item.image
                 );
             }
         );
-
-
     return card;
 }
 
-
-/* =========================================================
-   FAVOURITE
-   ========================================================= */
-
+/* FAVOURITE*/
 async function toggleFavorite(item) {
-
     const newValue =
         !item.favorite;
 
@@ -662,12 +509,10 @@ async function toggleFavorite(item) {
         );
 
     if (error) {
-
         showError(
             "Could not update favourite: " +
             error.message
         );
-
         return;
     }
 
@@ -678,12 +523,8 @@ async function toggleFavorite(item) {
 }
 
 
-/* =========================================================
-   PHOTO VIEW
-   ========================================================= */
-
+/*  PHOTO VIEW */
 function openPhoto(image) {
-
     if (!image) {
         return;
     }
@@ -741,10 +582,7 @@ function openPhoto(image) {
 }
 
 
-/* =========================================================
-   ADD ITEM MODAL
-   ========================================================= */
-
+/* ADD ITEM MODAL*/
 function openAddModal() {
 
     resetAddForm();
@@ -819,9 +657,7 @@ function resetAddForm() {
 }
 
 
-/* =========================================================
-   IMAGE COMPRESSION
-   ========================================================= */
+/* IMAGE COMPRESSION*/
 
 function compressImage(file) {
 
@@ -955,9 +791,7 @@ function compressImage(file) {
 }
 
 
-/* =========================================================
-   IMAGE INPUT
-   ========================================================= */
+/* IMAGE INPUT*/
 
 function setupImageInput() {
 
@@ -1009,12 +843,8 @@ function setupImageInput() {
 }
 
 
-/* =========================================================
-   CLOTHING TYPE OPTIONS
-   ========================================================= */
-
+/* CLOTHING TYPE OPTIONS */
 const extraTypes = [
-
     {
         value: "open-back",
         label: "Open Back"
@@ -1142,9 +972,7 @@ function setupTypeOptions() {
 }
 
 
-/* =========================================================
-   ADD NEW CATEGORIES / FABRIC
-   ========================================================= */
+/*  ADD NEW CATEGORIES / FABRIC */
 
 function addOptionIfMissing(
     select,
@@ -1223,9 +1051,9 @@ function setupPolyester() {
 }
 
 
-/* =========================================================
+/* 
    SAVE CLOTHING ITEM
-   ========================================================= */
+    */
 
 async function saveClothingItem() {
 
@@ -1426,9 +1254,9 @@ async function saveClothingItem() {
 }
 
 
-/* =========================================================
+/* 
    OUTFITS PAGE
-   ========================================================= */
+    */
 
 async function showOutfits() {
 
@@ -1570,9 +1398,9 @@ function renderOutfitsPage() {
 }
 
 
-/* =========================================================
+/* 
    OUTFIT FILTERS
-   ========================================================= */
+    */
 
 function setupOutfitFilters() {
 
@@ -1708,9 +1536,9 @@ function setupOutfitFilters() {
 }
 
 
-/* =========================================================
+/* 
    FILTER SAVED OUTFITS
-   ========================================================= */
+    */
 
 function outfitMatchesFilters(
     outfit
@@ -1777,9 +1605,9 @@ function outfitMatchesFilters(
 }
 
 
-/* =========================================================
+/* 
    SAVED OUTFITS
-   ========================================================= */
+    */
 
 function renderSavedOutfits() {
 
@@ -1844,9 +1672,9 @@ function renderSavedOutfits() {
 }
 
 
-/* =========================================================
+/* 
    SAVED OUTFIT CARD
-   ========================================================= */
+    */
 
 function createSavedOutfitCard(
     outfit
@@ -1971,9 +1799,9 @@ function createSavedOutfitCard(
 }
 
 
-/* =========================================================
+/* 
    CREATE OUTFIT
-   ========================================================= */
+    */
 
 function showOutfitBuilder() {
 
@@ -2190,9 +2018,9 @@ function showOutfitBuilder() {
 }
 
 
-/* =========================================================
+/* 
    BUILDER FILTERS
-   ========================================================= */
+    */
 
 function setupBuilderFilters() {
 
@@ -2348,9 +2176,9 @@ function setupBuilderFilters() {
 }
 
 
-/* =========================================================
+/* 
    OUTFIT CATEGORY ROWS
-   ========================================================= */
+    */
 
 const outfitSections = [
 
@@ -2514,9 +2342,9 @@ function renderOutfitCategories() {
 }
 
 
-/* =========================================================
+/* 
    CREATE SWIPE ROW
-   ========================================================= */
+    */
 
 function createOutfitSection(
     section,
@@ -2645,9 +2473,9 @@ function createOutfitSection(
 }
 
 
-/* =========================================================
+/* 
    OUTFIT ITEM CARD
-   ========================================================= */
+    */
 
 function createOutfitItemCard(
     item
@@ -2788,9 +2616,9 @@ function createOutfitItemCard(
 }
 
 
-/* =========================================================
+/* 
    SELECT OUTFIT ITEM
-   ========================================================= */
+    */
 
 function toggleOutfitItem(
     item,
@@ -2886,9 +2714,9 @@ function toggleOutfitItem(
 }
 
 
-/* =========================================================
+/* 
    OUTFIT PREVIEW
-   ========================================================= */
+    */
 
 function updateOutfitStage() {
 
@@ -3073,9 +2901,9 @@ function updateOutfitStage() {
 }
 
 
-/* =========================================================
+/* 
    SAVE OUTFIT TO SUPABASE
-   ========================================================= */
+    */
 
 async function saveOutfit() {
 
@@ -3215,9 +3043,9 @@ async function saveOutfit() {
 }
 
 
-/* =========================================================
+/* 
    SAVED OUTFIT DETAIL
-   ========================================================= */
+    */
 
 function showSavedOutfit(
     outfitId
@@ -3496,9 +3324,9 @@ function showSavedOutfit(
 }
 
 
-/* =========================================================
+/* 
    SAVE OUTFIT COMMENT
-   ========================================================= */
+    */
 
 async function saveOutfitComment(
     outfit
@@ -3545,9 +3373,9 @@ async function saveOutfitComment(
 }
 
 
-/* =========================================================
+/* 
    MARK OUTFIT AS WORN
-   ========================================================= */
+    */
 
 async function markOutfitWorn(
     outfit
@@ -3607,9 +3435,9 @@ async function markOutfitWorn(
 }
 
 
-/* =========================================================
+/* 
    DELETE OUTFIT
-   ========================================================= */
+    */
 
 async function deleteOutfit(
     outfit
@@ -3660,9 +3488,9 @@ async function deleteOutfit(
 }
 
 
-/* =========================================================
+/* 
    FAVORITES PAGE
-   ========================================================= */
+    */
 
 function showFavorites() {
 
@@ -3771,9 +3599,9 @@ function showFavorites() {
 }
 
 
-/* =========================================================
+/* 
    SETTINGS
-   ========================================================= */
+    */
 
 function showSettings() {
 
@@ -3873,9 +3701,7 @@ function showSettings() {
 }
 
 
-/* =========================================================
-   MOBILE SIDEBAR
-   ========================================================= */
+/*  MOBILE SIDEBAR*/
 function setupMobileSidebar() {
 
     const sidebar = document.querySelector(".sidebar");
@@ -3970,9 +3796,7 @@ function setupMobileSidebar() {
     );
 }
 
-/* =========================================================
-   EVENT LISTENERS
-   ========================================================= */
+/* EVENT LISTENERS*/
 
 function setupNavigation() {
 
@@ -4082,13 +3906,8 @@ function setupNavigation() {
         });
 }
 
-
-/* =========================================================
-   ADD NEW WARDROBE FILTER BUTTONS
-   ========================================================= */
-
+/* ADD NEW WARDROBE FILTER BUTTONS */
 function setupWardrobeCategoryButtons() {
-
     const filters =
         document.querySelector(
             ".filters"
@@ -4097,7 +3916,6 @@ function setupWardrobeCategoryButtons() {
     if (!filters) {
         return;
     }
-
 
     const wanted = [
 
@@ -4120,7 +3938,6 @@ function setupWardrobeCategoryButtons() {
 
     wanted.forEach(
         category => {
-
             if (
                 filters.querySelector(
                     `[data-category="${category.value}"]`
@@ -4128,25 +3945,18 @@ function setupWardrobeCategoryButtons() {
             ) {
                 return;
             }
-
-
             const button =
                 document.createElement(
                     "button"
                 );
-
             button.className =
                 "filter";
-
             button.type =
                 "button";
-
             button.dataset.category =
                 category.value;
-
             button.textContent =
                 category.label;
-
 
             button.addEventListener(
                 "click",
@@ -4162,19 +3972,14 @@ function setupWardrobeCategoryButtons() {
                                     "active"
                                 )
                         );
-
                     button.classList.add(
                         "active"
                     );
-
                     currentWardrobeFilter =
                         category.value;
-
                     renderWardrobe();
                 }
             );
-
-
             filters.appendChild(
                 button
             );
@@ -4182,40 +3987,21 @@ function setupWardrobeCategoryButtons() {
     );
 }
 
-
-/* =========================================================
-   START APP
-   ========================================================= */
-
+/*  START APP */
 async function startApp() {
-
     console.log(
         "Closet AI starting..."
     );
-
-
     setupNavigation();
-
     setupImageInput();
-
     setupTypeOptions();
-
     setupNewCategories();
-
     setupPolyester();
-
     setupWardrobeCategoryButtons();
-
     setupMobileSidebar();
-
-
     await loadWardrobe();
-
     await loadOutfits();
-
-
     showWardrobe();
-
 
     console.log(
         "Closet AI ready.",
@@ -4223,6 +4009,5 @@ async function startApp() {
         "clothing items loaded."
     );
 }
-
 
 startApp();
